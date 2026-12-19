@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ "Create account" if mode == "register" else "Sign in" }}{% endblock %}
+{% block content %}
+<section class="auth-layout">
+  <div class="auth-intro"><div class="eyebrow"><span class="pulse-dot"></span> YOUR PRIVATE CLOUD</div><h1>{{ "Make space for what matters." if mode == "register" else "Welcome back to your space." }}</h1><p>A focused home for the files you want to keep close and protected.</p><div class="auth-decoration"><span>PRIVATE</span><span>·</span><span>ENCRYPTED</span><span>·</span><span>YOURS</span></div></div>
+  <div class="auth-card">
+    <div class="auth-card-heading"><span class="eyebrow">{{ "GET STARTED" if mode == "register" else "GOOD TO SEE YOU" }}</span><h2>{{ "Create your account" if mode == "register" else "Sign in" }}</h2><p>{{ "Your secure vault is just a few details away." if mode == "register" else "Enter your details to open your vault." }}</p></div>
+    <form method="post" class="form-stack">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="you@example.com" value="{{ request.form.get('email', '') }}">
+      <label for="password">Password</label><input id="password" name="password" type="password" autocomplete="{{ 'new-password' if mode == 'register' else 'current-password' }}" required placeholder="{{ 'At least 12 characters' if mode == 'register' else 'Your password' }}">
+      {% if mode == "login" %}<div class="form-between"><label class="check-label"><input type="checkbox" name="remember"> Remember me</label><a href="{{ url_for('forgot_password') }}">Forgot password?</a></div>{% endif %}
+      <button class="button button-full" type="submit">{{ "Create secure account" if mode == "register" else "Open my vault" }} <span aria-hidden="true">→</span></button>
+    </form>
+    <div class="auth-switch">{{ "Already have an account?" if mode == "register" else "New to Airspace?" }} <a href="{{ url_for('login' if mode == 'register' else 'register') }}">{{ "Sign in" if mode == "register" else "Create an account" }}</a></div>
+    {% if mode == "register" %}<p class="fine-print">Use a unique password with 12 or more characters. Your account protects access to your files.</p>{% endif %}
+  </div>
+</section>
+{% endblock %}

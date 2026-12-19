@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Secure cloud storage{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="pulse-dot"></span> YOUR FILES. YOUR SPACE.</div>
+    <h1>A calmer place<br>for your <span class="accent-text">important files.</span></h1>
+    <p class="hero-description">A private cloud vault that encrypts your files before they reach cloud storage. Store, find and retrieve what matters — without the clutter.</p>
+    <div class="hero-actions">
+      <a class="button" href="{{ url_for('register') }}">Create your secure vault <span aria-hidden="true">↗</span></a>
+      <a class="text-link" href="{{ url_for('login') }}">Already have an account? Sign in</a>
+    </div>
+    <div class="trust-row"><span><span class="check">✓</span> Encrypted at rest</span><span><span class="check">✓</span> Private to you</span><span><span class="check">✓</span> Simple by design</span></div>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+    <div class="vault-card">
+      <div class="vault-card-top"><span class="tiny-label">YOUR PRIVATE SPACE</span><span class="status-pill"><i></i> PROTECTED</span></div>
+      <div class="vault-emblem"><div class="emblem-inner">A</div></div>
+      <div class="vault-caption">Everything in its place.</div>
+      <div class="file-preview">
+        <div class="file-icon pdf">PDF</div><div class="file-info"><strong>project-notes.pdf</strong><small>Encrypted · 2.4 MB</small></div><span class="lock-icon">⌑</span>
+      </div>
+      <div class="file-preview">
+        <div class="file-icon image">IMG</div><div class="file-info"><strong>field-research.jpg</strong><small>Encrypted · 5.8 MB</small></div><span class="lock-icon">⌑</span>
+      </div>
+      <div class="card-foot"><span>STORED PRIVATELY</span><span class="sparkle">✳</span></div>
+    </div>
+    <div class="floating-note"><span class="note-shield">✓</span><span><strong>Always encrypted</strong><small>Before cloud storage</small></span></div>
+  </div>
+</section>
+<section class="overview-section">
+  <div class="overview-copy">
+    <div class="eyebrow"><span class="pulse-dot"></span> SECURE CLOUD STORAGE SYSTEM</div>
+    <h2>Your files, ready when you are.</h2>
+    <p>A secure cloud storage system lets you upload, download and access your files, photos, documents and other data over the internet. When Airspace is deployed with cloud storage, you can reach your files wherever you have an internet connection.</p>
+  </div>
+  <div class="security-grid">
+    <article class="security-card">
+      <span class="security-number">01 / PASSWORDS</span>
+      <h3>Strong password protection</h3>
+      <p>Passwords are securely hashed, not saved as readable text. Use a unique password with at least 12 characters.</p>
+    </article>
+    <article class="security-card">
+      <span class="security-number">02 / AUTHENTICATION</span>
+      <h3>Sign in to your own space</h3>
+      <p>Authentication protects your account. Each file request is checked so one user cannot access another user's files.</p>
+    </article>
+    <article class="security-card">
+      <span class="security-number">03 / ENCRYPTION</span>
+      <h3>Encrypted before storage</h3>
+      <p>Files are encrypted before the app sends them to storage, then verified and decrypted when you download them.</p>
+    </article>
+  </div>
+  <p class="overview-note">Anywhere access requires an internet-accessible deployment and a configured cloud storage service. In local demo mode, encrypted files stay on this computer.</p>
+</section>
+<section class="feature-strip">
+  <article><span class="feature-icon">01</span><h3>Upload and download</h3><p>Keep files together and retrieve them from your private account.</p></article>
+  <article><span class="feature-icon">02</span><h3>Your account, your files</h3><p>Password authentication and ownership checks keep accounts separate.</p></article>
+  <article><span class="feature-icon">03</span><h3>Made to be simple</h3><p>Upload, find, download or remove your documents in a few clicks.</p></article>
+</section>
+{% endblock %}

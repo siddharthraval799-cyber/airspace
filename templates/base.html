@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d1a">
+  <title>{% block title %}Airspace{% endblock %} · Private cloud vault</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">A</span><span>airspace<span class="brand-period">.</span></span></a>
+    <nav class="top-nav">
+      {% if current_user.is_authenticated %}
+        <a href="{{ url_for('dashboard') }}">My vault</a>
+        <a href="{{ url_for('recycle_bin') }}">Recycle bin</a>
+        <a href="{{ url_for('manage_shares') }}">Shares</a>
+        <a href="{{ url_for('security_settings') }}">Security</a>
+        <span class="nav-email">{{ current_user.email }}</span>
+        <form method="post" action="{{ url_for('logout') }}" class="inline-form">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="nav-button" type="submit">Sign out</button>
+        </form>
+      {% else %}
+        <a href="{{ url_for('login') }}">Sign in</a>
+        <a class="button button-small" href="{{ url_for('register') }}">Create account</a>
+      {% endif %}
+    </nav>
+  </header>
+  <main>
+    <section class="flash-stack" aria-live="polite">
+      {% for category, message in get_flashed_messages(with_categories=true) %}
+        <div class="flash flash-{{ category }}">{{ message }}</div>
+      {% endfor %}
+    </section>
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer"><span>Airspace</span><span>Private by design. Yours by default.</span><span>© 2026 Airspace</span></footer>
+</body>
+</html>

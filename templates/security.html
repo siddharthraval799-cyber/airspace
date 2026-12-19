@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='security.css') }}">{% endblock %}
+{% block title %}Security settings{% endblock %}
+{% block content %}
+<section class="security-page">
+  <div class="security-heading">
+    <div class="eyebrow"><span class="pulse-dot"></span> ACCOUNT PROTECTION</div>
+    <h1>Security settings</h1>
+    <p>Manage sign-in protection and review recent activity for {{ current_user.email }}.</p>
+  </div>
+
+  <section class="security-card">
+    <div class="security-card-title">
+      <div><h2>Two-factor authentication</h2><p>Require a time-based code from an authenticator app whenever you sign in.</p></div>
+      <span class="security-state">{{ "ENABLED" if security and security.totp_enabled else "NOT ENABLED" }}</span>
+    </div>
+    {% if security and security.totp_enabled %}
+      <p class="security-help">Two-factor sign-in is active. Keep your authenticator available; password reset does not bypass this second step.</p>
+      <form method="post" action="{{ url_for('disable_two_factor') }}" class="security-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label for="disable-password">Confirm your password</label><input id="disable-password" name="password" type="password" autocomplete="current-password" required>
+        <label for="disable-code">Current authenticator code</label><input id="disable-code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,7}" maxlength="7" required>
+        <button type="submit" class="button button-small button-danger">Disable two-factor authentication</button>
+      </form>
+    {% elif setup_secret %}
+      <div class="setup-instructions">
+        <p>Add this account manually in your authenticator app using the secret below, then enter the app’s current code to confirm.</p>
+        <label for="totp-secret">Authenticator setup key</label>
+        <code id="totp-secret" class="totp-secret">{{ setup_secret }}</code>
+        <p class="security-help">Account: {{ current_user.email }} · Type: time-based (TOTP) · Digits: 6</p>
+        <form method="post" action="{{ url_for('enable_two_factor') }}" class="security-form">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <label for="enable-code">Current authenticator code</label><input id="enable-code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,7}" maxlength="7" required>
+          <button type="submit" class="button button-small">Confirm and enable</button>
+        </form>
+      </div>
+    {% else %}
+      <form method="post" action="{{ url_for('setup_two_factor') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="button button-small">Set up two-factor authentication</button>
+      </form>
+      <p class="security-help">Use a compatible authenticator app. Save your device securely; losing it can prevent sign-in.</p>
+    {% endif %}
+  </section>
+
+  <section class="security-card">
+    <div class="security-card-title">
+      <div><h2>Sign-in email alerts</h2><p>Successful sign-ins are recorded below and an email alert is sent when SMTP is configured.</p></div>
+      <span class="security-state">{{ "EMAIL READY" if config.SMTP_HOST and config.SMTP_USERNAME and config.SMTP_PASSWORD and config.SMTP_FROM else "SMTP NOT CONFIGURED" }}</span>
+    </div>
+    {% if not (config.SMTP_HOST and config.SMTP_USERNAME and config.SMTP_PASSWORD and config.SMTP_FROM) %}
+      <p class="security-help">To receive email notifications, configure SMTP_HOST, SMTP_USERNAME, SMTP_PASSWORD, and SMTP_FROM in the deployment environment. Activity recording works without email.</p>
+    {% endif %}
+  </section>
+
+  <section class="security-card">
+    <div class="security-card-title">
+      <div><h2>Recent security activity</h2><p>Showing the latest {{ events|length }} account events. Failed sign-ins are recorded when the account email is recognized.</p></div>
+    </div>
+    {% if events %}
+      <div class="activity-list">
+        {% for event in events %}
+          <article class="activity-item">
+            <div><strong>{{ event.action.replace("_", " ")|title }}</strong><small>{{ event.created_at.strftime("%Y-%m-%d %H:%M UTC") }}{% if event.ip_address %} · {{ event.ip_address }}{% endif %}</small></div>
+            {% if event.user_agent %}<span class="activity-agent" title="{{ event.user_agent }}">{{ event.user_agent }}</span>{% endif %}
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="security-help">Security events will appear here as you use your account.</p>
+    {% endif %}
+  </section>
+</section>
+{% endblock %}

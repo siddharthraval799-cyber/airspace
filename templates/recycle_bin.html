@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='file_features.css') }}">{% endblock %}
+{% block title %}Recycle bin{% endblock %}
+{% block content %}
+<section class="file-feature-page">
+  <div class="security-heading">
+    <div class="eyebrow"><span class="pulse-dot"></span> RECOVERABLE FILES</div>
+    <h1>Recycle bin</h1>
+    <p>Files are kept here for {{ retention_days }} days after deletion. Restore a file or remove it permanently.</p>
+  </div>
+  {% if items %}
+    <form method="post" action="{{ url_for('empty_recycle_bin') }}" class="empty-trash-form" data-confirm-delete="Permanently delete every file in the recycle bin? This cannot be undone.">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="button button-small button-danger" type="submit">Empty recycle bin</button>
+    </form>
+    <div class="recycle-list">
+      {% for item in items %}
+        {% set expires = item.deleted_at + timedelta(days=retention_days) %}
+        <article class="recycle-item">
+          <div><strong>{{ item.original_name }}</strong><small>{{ "%.1f"|format(item.size_bytes / 1024) }} KB · Deleted {{ item.deleted_at.strftime("%b %d, %Y") }} · Expires {{ expires.strftime("%b %d, %Y") }}</small></div>
+          <div class="recycle-actions">
+            <form method="post" action="{{ url_for('restore_recycled_file', file_id=item.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button button-small" type="submit">Restore</button></form>
+            <form method="post" action="{{ url_for('permanently_delete_recycled_file', file_id=item.id) }}" data-confirm-delete="Permanently delete this file? This cannot be undone."><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button button-small button-danger" type="submit">Delete forever</button></form>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state"><div class="empty-icon">✓</div><h3>Your recycle bin is empty.</h3><p>Files you delete from your vault will appear here for {{ retention_days }} days.</p></div>
+  {% endif %}
+</section>
+<script src="{{ url_for('static', filename='vault.js') }}" defer></script>
+{% endblock %}

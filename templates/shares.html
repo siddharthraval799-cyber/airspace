@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='file_features.css') }}">{% endblock %}
+{% block title %}Shared links{% endblock %}
+{% block content %}
+<section class="file-feature-page">
+  <div class="security-heading">
+    <div class="eyebrow"><span class="pulse-dot"></span> CONTROLLED ACCESS</div>
+    <h1>Shared links</h1>
+    <p>Share links require their separate password, expire after 24 hours, and allow unlimited downloads until expiry. Share the link and password separately.</p>
+  </div>
+  {% if new_share_url %}
+    <section class="new-share-result">
+      <h2>Your new private link</h2>
+      <p>Copy this link now and send its password to the recipient separately. The original password is not stored or shown again.</p>
+      <label for="new-share-url">24-hour link</label>
+      <div class="share-url-row"><input id="new-share-url" type="text" readonly value="{{ new_share_url }}"><button class="button button-small" id="copy-share-link" type="button">Copy link</button></div>
+      {% if not public_base_url_configured %}<p class="share-error" role="status">This app is using a local address. The link will only open on this computer. Deploy the app to a public HTTPS address before sharing it; your deployment address will be used automatically by Render.</p>{% endif %}
+    </section>
+  {% endif %}
+  {% if shares %}
+    <div class="recycle-list share-list">
+      {% for share, filename in shares %}
+        <article class="recycle-item">
+          <div><strong>{{ filename }}</strong><small>Created {{ share.created_at.strftime("%b %d, %Y %H:%M UTC") }} · Expires {{ share.expires_at.strftime("%b %d, %Y %H:%M UTC") }} · Password protected</small></div>
+          <form method="post" action="{{ url_for('revoke_file_share', share_id=share.id) }}" data-confirm-delete="Revoke this share link now?">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="button button-small button-danger" type="submit">Revoke</button>
+          </form>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state"><div class="empty-icon">↗</div><h3>No active share links.</h3><p>Create a password-protected link from a file row in your vault.</p></div>
+  {% endif %}
+</section>
+<script src="{{ url_for('static', filename='vault.js') }}" defer></script>
+{% endblock %}

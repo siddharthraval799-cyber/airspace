@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Two-factor verification{% endblock %}
+{% block content %}
+<section class="auth-layout auth-layout-short">
+  <div class="auth-intro">
+    <div class="eyebrow"><span class="pulse-dot"></span> EXTRA ACCOUNT PROTECTION</div>
+    <h1>One more step.</h1>
+    <p>Enter the current six-digit code from your authenticator app to securely open your vault.</p>
+  </div>
+  <div class="auth-card">
+    <div class="auth-card-heading"><span class="eyebrow">TWO-FACTOR AUTHENTICATION</span><h2>Verify it’s you</h2><p>Authenticator codes refresh every 30 seconds.</p></div>
+    <form method="post" class="form-stack">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label for="code">6-digit authenticator code</label>
+      <input id="code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,7}" maxlength="7" required autofocus>
+      <button class="button button-full" type="submit">Verify and continue <span aria-hidden="true">→</span></button>
+    </form>
+    <div class="auth-switch"><a href="{{ url_for('login') }}">Cancel and sign in again</a></div>
+  </div>
+</section>
+{% endblock %}
