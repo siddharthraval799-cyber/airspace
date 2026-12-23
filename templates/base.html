@@ -37,24 +37,5 @@
     {% block content %}{% endblock %}
   </main>
   <footer class="site-footer"><span>Airspace</span><span>Private by design. Yours by default.</span><span>© 2026 Airspace</span></footer>
-
-  <div id="pending-payment-overlay" class="pending-fullscreen-overlay" role="dialog" aria-modal="true" aria-labelledby="pending-payment-title" hidden>
-    <div class="pending-fullscreen-card">
-      <div class="pending-badge">PAYMENT PENDING</div>
-      <div class="pending-amount">₹50</div>
-      <h2 id="pending-payment-title">₹50 Payment Pending</h2>
-      <p class="pending-desc">
-        Aapka <strong>₹50</strong> ka payment pending hai. Kripya apna pending balance clear karein.
-      </p>
-      <div class="pending-meta">
-        <span>Status: <strong>Pending</strong></span>
-        <span>Amount Due: <strong>₹50.00</strong></span>
-      </div>
-      <div class="pending-actions">
-        <button type="button" id="pending-close-btn" class="button button-full">Close (Remind Again)</button>
-      </div>
-    </div>
-  </div>
-  <script src="{{ url_for('static', filename='pending_popup.js') }}" defer></script>
 </body>
 </html>
